@@ -29,7 +29,7 @@ import { CourseService } from '../../services/course';
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" *ngIf="!isLoading">
         <div class="card p-0 overflow-hidden flex flex-col course-card" *ngFor="let course of courses">
-          <div class="course-img skeleton"></div>
+          <img [src]="'https://picsum.photos/seed/' + course._id + '/400/220'" class="course-img" alt="Course Thumbnail">
           <div class="p-6 flex-1 flex flex-col">
             <div class="flex justify-between align-center mb-2">
               <span class="badge text-xs">{{ course.category }}</span>
@@ -80,9 +80,11 @@ import { CourseService } from '../../services/course';
       overflow: hidden;
     }
     .course-img {
-      height: 160px;
+      height: 180px;
       width: 100%;
-      background: linear-gradient(135deg, #1e293b, #334155);
+      object-fit: cover;
+      display: block;
+      background: #1e293b;
     }
     .course-card {
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);

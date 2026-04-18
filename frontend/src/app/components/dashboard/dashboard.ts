@@ -65,7 +65,7 @@ import { CourseService } from '../../services/course';
 
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <div class="card p-0 overflow-hidden flex flex-col hover-lift" *ngFor="let item of items">
-              <div class="course-thumb dummy-thumb"></div>
+              <img [src]="'https://picsum.photos/seed/' + item.course._id + '/400/200'" class="course-thumb" alt="Course Thumbnail">
               <div class="p-6 flex-1 flex flex-col">
                 <div class="flex justify-between mb-4">
                     <span class="badge text-xs" [ngClass]="{'badge-success': item.status === 'completed'}">
@@ -175,7 +175,7 @@ import { CourseService } from '../../services/course';
     .progress-bg { height: 8px; background: var(--surface-hover); border-radius: 4px; overflow: hidden; }
     .progress-fill { height: 100%; background: linear-gradient(90deg, var(--success), #10b981); transition: width 0.5s ease-out; }
 
-    .dummy-thumb { height: 140px; background: linear-gradient(45deg, #1e293b, #334155); }
+    .course-thumb { height: 160px; width: 100%; object-fit: cover; display: block; background: #1e293b; }
     .hover-lift { transition: transform 0.3s, box-shadow 0.3s; }
     .hover-lift:hover { transform: translateY(-8px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3); }
     

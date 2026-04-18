@@ -173,6 +173,26 @@ const seedData = async () => {
 
   console.log('💬 Comments created');
 
+  // Fix counts & ratings manually for all courses
+  console.log('🔄 Updating course statistics...');
+  const allCourses = await Course.find();
+  for (const c of allCourses) {
+    // Lessons stats
+    const lessonStats = await Lesson.aggregate([
+      { $match: { course: c._id } },
+      { $group: { _id: '$course', count: { $sum: 1 }, totalDuration: { $sum: '$duration' } } },
+    ]);
+    if (lessonStats.length > 0) {
+      await Course.findByIdAndUpdate(c._id, {
+        lessonsCount: lessonStats[0].count,
+        duration: lessonStats[0].totalDuration,
+      });
+    }
+
+    // Enrollment ratings
+    await Enrollment.calcCourseRating(c._id);
+  }
+
   console.log('\n✅ Seeding complete!\n');
   console.log('📧 Test Accounts:');
   console.log('   Instructor: ahmed@instructor.com / password123');

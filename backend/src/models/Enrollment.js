@@ -80,6 +80,28 @@ enrollmentSchema.statics.calcCourseRating = async function (courseId) {
   }
 };
 
+// Pre-save: Update progress percentage based on completed lessons
+enrollmentSchema.pre('save', async function (next) {
+  if (!this.isModified('completedLessons')) return next();
+
+  try {
+    const Course = mongoose.model('Course');
+    const course = await Course.findById(this.course);
+    if (course && course.lessonsCount > 0) {
+      this.progressPercentage = Math.round((this.completedLessons.length / course.lessonsCount) * 100);
+      
+      // Auto-mark completed if 100%
+      if (this.progressPercentage === 100) {
+        this.status = 'completed';
+        this.completedAt = new Date();
+      }
+    }
+    next();
+  } catch (err) {
+    next(err);
+  }
+});
+
 enrollmentSchema.post('save', function () {
   this.constructor.calcCourseRating(this.course);
 });
