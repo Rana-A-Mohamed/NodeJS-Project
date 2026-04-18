@@ -57,6 +57,19 @@
           }
         },
         {
+          "name": "Create Course (Instructor)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Advanced MongoDB Indexing\",\n    \"description\": \"Learn how to optimize your MongoDB queries with advanced indexing strategies.\",\n    \"category\": \"Database\",\n    \"level\": \"advanced\",\n    \"price\": 29.99\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/courses", "host": ["{{baseUrl}}"], "path": ["api", "v1", "courses"] }
+          }
+        },
+        {
           "name": "Search Courses",
           "request": {
             "method": "GET",
@@ -79,6 +92,24 @@
            }
         }
       ]
+    },
+    {
+       "name": "Lessons",
+       "item": [
+          {
+            "name": "Add Lesson to Course",
+            "request": {
+              "method": "POST",
+              "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+              "body": {
+                "mode": "raw",
+                "raw": "{\n    \"title\": \"Composite vs Compound Indexes\",\n    \"content\": \"Deep dive into index types...\",\n    \"order\": 1,\n    \"duration\": 25,\n    \"isFree\": true\n}",
+                "options": { "raw": { "language": "json" } }
+              },
+              "url": { "raw": "{{baseUrl}}/api/v1/lessons/course/:courseId", "host": ["{{baseUrl}}"], "path": ["api", "v1", "lessons", "course", ":courseId"] }
+            }
+          }
+       ]
     },
     {
       "name": "Enrollments & Progress",
@@ -145,6 +176,6 @@
   ],
   "variable": [
     { "key": "baseUrl", "value": "http://localhost:5000", "type": "string" },
-    { "key": "token", "value": "YOUR_JWT_TOKEN", "type": "string" }
+    { "key": "token", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZTQwYmFhOGEzMTA4MmRmZTI3YTY5ZiIsInJvbGUiOiJpbnN0cnVjdG9yIiwiaWF0IjoxNzc2NTUzNzg3LCJleHAiOjE3NzcxNTg1ODd9.z3ruMtUOVL53K9pyd2GANY6-cX2-Rxt2C5h_-o-e-Jo", "type": "string" }
   ]
 }

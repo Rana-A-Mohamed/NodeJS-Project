@@ -71,6 +71,10 @@ export class CourseService {
     return this.http.post(`${this.apiUrl}/lessons/${lessonId}/complete`, {}, { headers: this.headers });
   }
 
+  createLesson(courseId: string, lessonData: any) {
+    return this.http.post(`${this.apiUrl}/lessons/course/${courseId}`, lessonData, { headers: this.headers });
+  }
+
   toggleLessonProgress(courseId: string, lessonId: string) {
     return this.http.post(`${this.apiUrl}/courses/${courseId}/lessons/${lessonId}/toggle-complete`, {}, { headers: this.headers });
   }

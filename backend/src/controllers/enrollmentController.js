@@ -151,9 +151,13 @@ exports.toggleLessonComplete = async (req, res, next) => {
       return res.status(403).json({ success: false, message: 'Not enrolled in this course.' });
     }
 
-    const isCompleted = enrollment.completedLessons.includes(lessonId);
+    const isCompleted = enrollment.completedLessons.some(
+      (id) => id.toString() === lessonId.toString()
+    );
     if (isCompleted) {
-      enrollment.completedLessons.pull(lessonId);
+      enrollment.completedLessons = enrollment.completedLessons.filter(
+        (id) => id.toString() !== lessonId.toString()
+      );
     } else {
       enrollment.completedLessons.push(lessonId);
     }

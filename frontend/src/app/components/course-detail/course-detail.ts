@@ -76,7 +76,12 @@ import { AuthService } from '../../services/auth';
         </div>
 
         <!-- Curriculum -->
-        <h2 class="text-2xl mb-4">Curriculum</h2>
+        <div class="flex justify-between align-center mb-4">
+          <h2 class="text-2xl font-bold">Curriculum</h2>
+          <button *ngIf="isOwner()" [routerLink]="['/courses', course._id, 'lessons/new']" class="btn btn-sm btn-outline">
+            + Add Lesson
+          </button>
+        </div>
         
         <div class="alert alert-info mb-4" *ngIf="!isEnrolled">
           Only free lessons are available. Enroll to unlock all content.
@@ -333,6 +338,10 @@ export class CourseDetailComponent implements OnInit {
   isEnrolled = false;
   isLoading = true;
   
+  isOwner(): boolean {
+    return this.course?.instructor?._id === this.auth.currentUser()?._id;
+  }
+  
   selectedLesson: any = null;
   comments: any[] = [];
   newCommentContent = '';
@@ -400,7 +409,7 @@ export class CourseDetailComponent implements OnInit {
   }
 
   isLessonCompleted(lessonId: string): boolean {
-    return this.enrollment?.completedLessons?.includes(lessonId) || false;
+    return this.enrollment?.completedLessons?.some((id: any) => id.toString() === lessonId.toString()) || false;
   }
 
   toggleProgress() {

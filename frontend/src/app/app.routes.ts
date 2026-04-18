@@ -14,6 +14,7 @@ export const routes: Routes = [
   { path: 'courses', component: CourseListComponent },
   { path: 'courses/new', component: CourseFormComponent },
   { path: 'courses/:id', component: CourseDetailComponent },
+  { path: 'courses/:id/lessons/new', loadComponent: () => import('./components/lesson-form/lesson-form').then(m => m.LessonFormComponent) },
   { path: 'dashboard', component: DashboardComponent },
   { path: '**', redirectTo: '' }
 ];

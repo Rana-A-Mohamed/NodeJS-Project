@@ -19,12 +19,18 @@ import { CourseService } from '../../services/course';
       <form [formGroup]="courseForm" (ngSubmit)="onSubmit()">
         <div class="form-group">
           <label class="form-label">Course Title</label>
-          <input type="text" class="form-input" formControlName="title" placeholder="E.g., Advanced Node.js Masterclass">
+          <input type="text" class="form-input" formControlName="title" placeholder="E.g., Advanced Node.js Masterclass" [class.error]="courseForm.get('title')?.invalid && courseForm.get('title')?.touched">
+          <small class="text-danger" *ngIf="courseForm.get('title')?.invalid && courseForm.get('title')?.touched">
+            Title must be at least 5 characters.
+          </small>
         </div>
 
         <div class="form-group">
           <label class="form-label">Description</label>
-          <textarea class="form-input" rows="5" formControlName="description" placeholder="Describe what students will learn..."></textarea>
+          <textarea class="form-input" rows="5" formControlName="description" placeholder="Describe what students will learn..." [class.error]="courseForm.get('description')?.invalid && courseForm.get('description')?.touched"></textarea>
+          <small class="text-danger" *ngIf="courseForm.get('description')?.invalid && courseForm.get('description')?.touched">
+            Description must be at least 20 characters long.
+          </small>
         </div>
 
         <div class="grid grid-cols-2 gap-4">
@@ -52,7 +58,7 @@ import { CourseService } from '../../services/course';
 
         <div class="form-group">
           <label class="form-label">Price (USD)</label>
-          <input type="number" class="form-input" formControlName="price" placeholder="0.00">
+          <input type="number" class="form-input" formControlName="price" placeholder="0.00" [class.error]="courseForm.get('price')?.invalid && courseForm.get('price')?.touched">
         </div>
 
         <div class="flex gap-4 mt-8">
@@ -77,6 +83,8 @@ import { CourseService } from '../../services/course';
     .flex-1 { flex: 1; }
     
     .alert-danger { background: rgba(239, 68, 68, 0.1); color: var(--danger); padding: 1rem; border-radius: 0.5rem; border: 1px solid rgba(239,68,68,0.2);}
+    .text-danger { color: var(--danger); font-size: 0.8rem; margin-top: 0.25rem; display: block; }
+    .form-input.error { border-color: var(--danger); }
   `]
 })
 export class CourseFormComponent {
