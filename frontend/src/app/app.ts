@@ -14,6 +14,6 @@ import { NavbarComponent } from './components/navbar/navbar';
   `,
   styleUrls: ['./app.css']
 })
-export class AppComponent {
+export class App {
   title = 'online-course-platform';
 }

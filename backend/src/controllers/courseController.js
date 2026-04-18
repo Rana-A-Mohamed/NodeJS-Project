@@ -175,3 +175,32 @@ exports.getCategories = async (req, res, next) => {
     next(error);
   }
 };
+// ─── Get Instructor Stats ──────────────────────────────────────────────────
+exports.getInstructorStats = async (req, res, next) => {
+  try {
+    const stats = await Course.aggregate([
+      { $match: { instructor: req.user._id } },
+      {
+        $group: {
+          _id: '$instructor',
+          totalCourses: { $sum: 1 },
+          totalStudents: { $sum: '$enrollmentCount' },
+          avgRating: { $avg: '$ratingsAverage' },
+          publishedCourses: { $sum: { $cond: ['$isPublished', 1, 0] } },
+        },
+      },
+    ]);
+
+    res.status(200).json({
+      success: true,
+      stats: stats[0] || {
+        totalCourses: 0,
+        totalStudents: 0,
+        avgRating: 0,
+        publishedCourses: 0,
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+};

@@ -1,80 +1,150 @@
 {
   "info": {
-    "name": "Online Course Platform API",
-    "description": "Comprehensive tests for the Online Course Platform API",
+    "name": "EduSphere - Online Course Platform API",
+    "description": "Comprehensive API documentation for the EduSphere Online Course Platform. Features robust authentication, role-based access control, course management, progress tracking, and discussion systems.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
     {
       "name": "Auth",
+      "description": "Authentication endpoints for user registration, login, and profile management.",
       "item": [
         {
-          "name": "Register",
+          "name": "Register User",
           "request": {
             "method": "POST",
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"name\": \"Test User\",\n    \"email\": \"test@example.com\",\n    \"password\": \"password123\",\n    \"role\": \"student\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "raw": "{\n    \"name\": \"John Doe\",\n    \"email\": \"john@example.com\",\n    \"password\": \"password123\",\n    \"role\": \"student\"\n}",
+              "options": { "raw": { "language": "json" } }
             },
-            "url": {
-              "raw": "{{baseUrl}}/api/v1/auth/register",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "auth", "register"]
-            }
+            "url": { "raw": "{{baseUrl}}/api/v1/auth/register", "host": ["{{baseUrl}}"], "path": ["api", "v1", "auth", "register"] }
           }
         },
         {
-          "name": "Login",
+          "name": "Login User",
           "request": {
             "method": "POST",
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"email\": \"test@example.com\",\n    \"password\": \"password123\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "raw": "{\n    \"email\": \"john@example.com\",\n    \"password\": \"password123\"\n}",
+              "options": { "raw": { "language": "json" } }
             },
-            "url": {
-              "raw": "{{baseUrl}}/api/v1/auth/login",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "auth", "login"]
-            }
+            "url": { "raw": "{{baseUrl}}/api/v1/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "v1", "auth", "login"] }
+          }
+        },
+        {
+          "name": "Get Current Profile (Me)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/auth/me", "host": ["{{baseUrl}}"], "path": ["api", "v1", "auth", "me"] }
           }
         }
       ]
     },
     {
       "name": "Courses",
+      "description": "Course discovery and management endpoints.",
       "item": [
         {
-          "name": "Get All Courses",
+          "name": "List All Published Courses",
           "request": {
             "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/api/v1/courses",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "courses"]
-            }
+            "url": { "raw": "{{baseUrl}}/api/v1/courses?page=1&limit=10", "host": ["{{baseUrl}}"], "path": ["api", "v1", "courses"] }
+          }
+        },
+        {
+          "name": "Search Courses",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/courses?search=Node.js", "host": ["{{baseUrl}}"], "path": ["api", "v1", "courses"] }
+          }
+        },
+        {
+          "name": "Get Course Details",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/courses/:id", "host": ["{{baseUrl}}"], "path": ["api", "v1", "courses", ":id"] }
+          }
+        },
+        {
+           "name": "Instructor Stats",
+           "request": {
+             "method": "GET",
+             "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+             "url": { "raw": "{{baseUrl}}/api/v1/courses/instructor/stats", "host": ["{{baseUrl}}"], "path": ["api", "v1", "courses", "instructor", "stats"] }
+           }
+        }
+      ]
+    },
+    {
+      "name": "Enrollments & Progress",
+      "description": "Endpoints relating to course enrollment, unenrollment, and marking lesson progress.",
+      "item": [
+        {
+          "name": "Enroll in Course",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/courses/:courseId/enroll", "host": ["{{baseUrl}}"], "path": ["api", "v1", "courses", ":courseId", "enroll"] }
+          }
+        },
+        {
+          "name": "Toggle Lesson Progress",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/courses/:courseId/lessons/:lessonId/toggle-complete", "host": ["{{baseUrl}}"], "path": ["api", "v1", "courses", ":courseId", "lessons", ":lessonId", "toggle-complete"] }
+          }
+        },
+        {
+          "name": "Rate Course",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"rating\": 5,\n    \"review\": \"Exceptional course content!\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/courses/:courseId/rate", "host": ["{{baseUrl}}"], "path": ["api", "v1", "courses", ":courseId", "rate"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Discussions",
+      "description": "Commenting system for course lessons.",
+      "item": [
+        {
+          "name": "Get Lesson Comments",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/comments/lesson/:lessonId", "host": ["{{baseUrl}}"], "path": ["api", "v1", "comments", "lesson", ":lessonId"] }
+          }
+        },
+        {
+          "name": "Post Comment",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"content\": \"Could you clarify the section on Middlewares?\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/comments/lesson/:lessonId", "host": ["{{baseUrl}}"], "path": ["api", "v1", "comments", "lesson", ":lessonId"] }
           }
         }
       ]
     }
   ],
   "variable": [
-    {
-      "key": "baseUrl",
-      "value": "http://localhost:5000",
-      "type": "string"
-    }
+    { "key": "baseUrl", "value": "http://localhost:5000", "type": "string" },
+    { "key": "token", "value": "YOUR_JWT_TOKEN", "type": "string" }
   ]
 }

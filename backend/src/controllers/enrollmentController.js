@@ -138,3 +138,35 @@ exports.getCourseEnrollments = async (req, res, next) => {
     next(error);
   }
 };
+// ─── Toggle Lesson Completion ──────────────────────────────────────────────
+exports.toggleLessonComplete = async (req, res, next) => {
+  try {
+    const { lessonId } = req.params;
+    const enrollment = await Enrollment.findOne({
+      student: req.user._id,
+      course: req.params.courseId,
+    });
+
+    if (!enrollment) {
+      return res.status(403).json({ success: false, message: 'Not enrolled in this course.' });
+    }
+
+    const isCompleted = enrollment.completedLessons.includes(lessonId);
+    if (isCompleted) {
+      enrollment.completedLessons.pull(lessonId);
+    } else {
+      enrollment.completedLessons.push(lessonId);
+    }
+
+    await enrollment.save();
+
+    res.status(200).json({
+      success: true,
+      message: isCompleted ? 'Lesson marked incomplete.' : 'Lesson marked complete.',
+      progressPercentage: enrollment.progressPercentage,
+      isCompleted: !isCompleted,
+    });
+  } catch (error) {
+    next(error);
+  }
+};

@@ -37,16 +37,24 @@ export class CourseService {
     return this.http.get(`${this.apiUrl}/courses/instructor/my-courses`, { headers: this.headers });
   }
 
+  createCourse(courseData: any) {
+    return this.http.post(`${this.apiUrl}/courses`, courseData, { headers: this.headers });
+  }
+
   // ==== Enrollments ====
   enroll(courseId: string) {
     return this.http.post(`${this.apiUrl}/courses/${courseId}/enroll`, {}, { headers: this.headers });
+  }
+
+  rateCourse(courseId: string, rating: number, review: string) {
+    return this.http.post(`${this.apiUrl}/courses/${courseId}/rate`, { rating, review }, { headers: this.headers });
   }
 
   getMyEnrollments() {
     return this.http.get(`${this.apiUrl}/enrollments/my`, { headers: this.headers });
   }
 
-  // ==== Lessons ====
+  // ==== Lessons & Progress ====
   getCourseLessons(courseId: string) {
     let options = {};
     if (this.auth.token()) {
@@ -55,7 +63,33 @@ export class CourseService {
     return this.http.get(`${this.apiUrl}/lessons/course/${courseId}`, options);
   }
 
+  getLesson(lessonId: string) {
+    return this.http.get(`${this.apiUrl}/lessons/${lessonId}`, { headers: this.headers });
+  }
+
   markLessonComplete(lessonId: string) {
     return this.http.post(`${this.apiUrl}/lessons/${lessonId}/complete`, {}, { headers: this.headers });
+  }
+
+  toggleLessonProgress(courseId: string, lessonId: string) {
+    return this.http.post(`${this.apiUrl}/courses/${courseId}/lessons/${lessonId}/toggle-complete`, {}, { headers: this.headers });
+  }
+
+  // ==== Comments ====
+  getLessonComments(lessonId: string, page: number = 1) {
+    return this.http.get(`${this.apiUrl}/comments/lesson/${lessonId}?page=${page}`, { headers: this.headers });
+  }
+
+  postComment(lessonId: string, content: string, parentComment?: string) {
+    return this.http.post(`${this.apiUrl}/comments/lesson/${lessonId}`, { content, parentComment }, { headers: this.headers });
+  }
+
+  toggleCommentLike(commentId: string) {
+    return this.http.post(`${this.apiUrl}/comments/${commentId}/like`, {}, { headers: this.headers });
+  }
+
+  // ==== Stats ====
+  getInstructorStats() {
+    return this.http.get(`${this.apiUrl}/courses/instructor/stats`, { headers: this.headers });
   }
 }
