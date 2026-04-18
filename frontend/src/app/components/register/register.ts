@@ -23,17 +23,19 @@ import { AuthService } from '../../services/auth';
         <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
           <div class="form-group">
             <label class="form-label" for="name">Full Name</label>
-            <input type="text" id="name" class="form-input" formControlName="name" placeholder="John Doe">
+            <input type="text" id="name" class="form-input" formControlName="name" placeholder="John Doe" [class.error]="registerForm.get('name')?.invalid && registerForm.get('name')?.touched">
           </div>
 
           <div class="form-group">
             <label class="form-label" for="email">Email</label>
-            <input type="email" id="email" class="form-input" formControlName="email" placeholder="you@example.com">
+            <input type="email" id="email" class="form-input" formControlName="email" placeholder="you@example.com" [class.error]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+            <small class="text-danger" *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">Please enter a valid email.</small>
           </div>
           
           <div class="form-group">
             <label class="form-label">Password</label>
-            <input type="password" class="form-input" formControlName="password" placeholder="••••••••">
+            <input type="password" class="form-input" formControlName="password" placeholder="••••••••" [class.error]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+            <small class="text-danger" *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">Minimum 6 characters required.</small>
           </div>
           
           <div class="form-group mb-6">
@@ -78,6 +80,8 @@ import { AuthService } from '../../services/auth';
     .text-2xl { font-size: 1.5rem; }
     .alert { padding: 1rem; border-radius: 0.5rem; font-size: 0.875rem; }
     .alert-danger { background: rgba(239, 68, 68, 0.1); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.2); }
+    .text-danger { color: var(--danger); font-size: 0.8rem; margin-top: 0.25rem; display: block; }
+    .form-input.error { border-color: var(--danger); }
     .hover-underline:hover { text-decoration: underline; }
     .role-label {
       padding: 0.75rem 1rem;

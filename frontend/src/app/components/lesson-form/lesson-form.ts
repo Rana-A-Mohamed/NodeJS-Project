@@ -23,23 +23,29 @@ import { CourseService } from '../../services/course';
           <form [formGroup]="lessonForm" (ngSubmit)="onSubmit()">
             <div class="form-group">
               <label class="form-label">Lesson Title</label>
-              <input type="text" class="form-input" formControlName="title" placeholder="E.g., 01 - Getting Started with Middleware">
+              <input type="text" class="form-input" formControlName="title" placeholder="E.g., 01 - Getting Started with Middleware" [class.error]="lessonForm.get('title')?.invalid && lessonForm.get('title')?.touched">
+              <small class="text-danger" *ngIf="lessonForm.get('title')?.invalid && lessonForm.get('title')?.touched">
+                Title must be at least 3 characters.
+              </small>
             </div>
 
             <div class="form-group">
               <label class="form-label">Detailed Content</label>
-              <textarea class="form-input" rows="8" formControlName="content" placeholder="Paste lesson script, detailed notes, or code snippets here..."></textarea>
+              <textarea class="form-input" rows="8" formControlName="content" placeholder="Paste lesson script, detailed notes, or code snippets here..." [class.error]="lessonForm.get('content')?.invalid && lessonForm.get('content')?.touched"></textarea>
+              <small class="text-danger" *ngIf="lessonForm.get('content')?.invalid && lessonForm.get('content')?.touched">
+                Content must be at least 10 characters long.
+              </small>
             </div>
 
             <div class="grid grid-cols-2 gap-4">
                 <div class="form-group">
                   <label class="form-label">Order</label>
-                  <input type="number" class="form-input" formControlName="order" placeholder="1, 2, 3...">
+                  <input type="number" class="form-input" formControlName="order" placeholder="1, 2, 3..." [class.error]="lessonForm.get('order')?.invalid && lessonForm.get('order')?.touched">
                 </div>
                 
                 <div class="form-group">
                   <label class="form-label">Duration (Minutes)</label>
-                  <input type="number" class="form-input" formControlName="duration" placeholder="15">
+                  <input type="number" class="form-input" formControlName="duration" placeholder="15" [class.error]="lessonForm.get('duration')?.invalid && lessonForm.get('duration')?.touched">
                 </div>
             </div>
 
@@ -64,6 +70,8 @@ import { CourseService } from '../../services/course';
     .mb-0 { margin-bottom: 0; }
     .gap-3 { gap: 0.75rem; }
     .alert-danger { background: rgba(239, 68, 68, 0.1); color: var(--danger); padding: 1rem; border-radius: 0.5rem; border: 1px solid rgba(239,68,68,0.2);}
+    .text-danger { color: var(--danger); font-size: 0.8rem; margin-top: 0.25rem; display: block; }
+    .form-input.error { border-color: var(--danger); }
   `]
 })
 export class LessonFormComponent implements OnInit {

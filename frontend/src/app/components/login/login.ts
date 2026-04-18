@@ -24,15 +24,16 @@ import { AuthService } from '../../services/auth';
         <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
           <div class="form-group">
             <label class="form-label" for="email">Email</label>
-            <input type="email" id="email" class="form-input" formControlName="email" placeholder="you@example.com">
+            <input type="email" id="email" class="form-input" formControlName="email" placeholder="you@example.com" [class.error]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+            <small class="text-danger" *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">Please enter a valid email address.</small>
           </div>
           
           <div class="form-group mb-6">
             <label class="form-label flex justify-between" for="password">
               <span>Password</span>
-              <a href="#" class="text-primary text-sm">Forgot password?</a>
             </label>
-            <input type="password" id="password" class="form-input" formControlName="password" placeholder="••••••••">
+            <input type="password" id="password" class="form-input" formControlName="password" placeholder="••••••••" [class.error]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+            <small class="text-danger" *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">Password is required.</small>
           </div>
 
           <button type="submit" class="btn btn-primary w-full" [disabled]="loginForm.invalid || isLoading">
@@ -80,6 +81,8 @@ import { AuthService } from '../../services/auth';
       color: var(--danger);
       border: 1px solid rgba(239, 68, 68, 0.2);
     }
+    .text-danger { color: var(--danger); font-size: 0.8rem; margin-top: 0.25rem; display: block; }
+    .form-input.error { border-color: var(--danger); }
     .hover-underline:hover { text-decoration: underline; }
   `]
 })

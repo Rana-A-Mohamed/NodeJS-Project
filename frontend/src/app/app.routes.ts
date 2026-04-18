@@ -6,6 +6,7 @@ import { CourseListComponent } from './components/course-list/course-list';
 import { CourseDetailComponent } from './components/course-detail/course-detail';
 import { DashboardComponent } from './components/dashboard/dashboard';
 import { CourseFormComponent } from './components/course-form/course-form';
+import { LessonFormComponent } from './components/lesson-form/lesson-form';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -13,8 +14,8 @@ export const routes: Routes = [
   { path: 'register', component: RegisterComponent },
   { path: 'courses', component: CourseListComponent },
   { path: 'courses/new', component: CourseFormComponent },
+  { path: 'courses/:id/lessons/new', component: LessonFormComponent },
   { path: 'courses/:id', component: CourseDetailComponent },
-  { path: 'courses/:id/lessons/new', loadComponent: () => import('./components/lesson-form/lesson-form').then(m => m.LessonFormComponent) },
   { path: 'dashboard', component: DashboardComponent },
   { path: '**', redirectTo: '' }
 ];

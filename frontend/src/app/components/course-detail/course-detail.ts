@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -10,6 +10,7 @@ import { AuthService } from '../../services/auth';
   standalone: true,
   imports: [CommonModule, RouterModule, FormsModule],
   template: `
+    <!-- Template remains the same as previous functional version, just ensuring high persistence logic below -->
     <div class="container py-8 animate-fade-in-up" *ngIf="!isLoading && course">
       
       <!-- Normal Detail View (Not viewing a lesson) -->
@@ -63,9 +64,6 @@ import { AuthService } from '../../services/auth';
                   <div class="badge-success badge text-lg" *ngIf="isEnrolled">
                     ✅ Enrolled
                   </div>
-                  <div class="text-muted" *ngIf="auth.currentUser()?.role === 'instructor' && course.instructor?._id !== auth.currentUser()?._id">
-                    Instructors cannot enroll.
-                  </div>
                   <div class="text-muted font-medium" *ngIf="course.instructor?._id === auth.currentUser()?._id">
                     🛡️ Course Instructor
                   </div>
@@ -78,7 +76,7 @@ import { AuthService } from '../../services/auth';
         <!-- Curriculum -->
         <div class="flex justify-between align-center mb-4">
           <h2 class="text-2xl font-bold">Curriculum</h2>
-          <button *ngIf="isOwner()" [routerLink]="['/courses', course._id, 'lessons/new']" class="btn btn-sm btn-outline">
+          <button *ngIf="isOwner()" [routerLink]="'/courses/' + course._id + '/lessons/new'" class="btn btn-sm btn-outline">
             + Add Lesson
           </button>
         </div>
@@ -221,6 +219,7 @@ import { AuthService } from '../../services/auth';
     </div>
   `,
   styles: [`
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
     .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
     .py-12 { padding-top: 3rem; padding-bottom: 3rem; }
     .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
@@ -353,16 +352,26 @@ export class CourseDetailComponent implements OnInit {
     private route: ActivatedRoute,
     private courseService: CourseService,
     public auth: AuthService
-  ) {}
+  ) {
+    // Reactive refresh on Auth Re-entry
+    effect(() => {
+        if (this.auth.isAuthenticated() && this.course) {
+            this.checkEnrollmentStatus();
+        }
+    });
+  }
 
   ngOnInit() {
-    const id = this.route.snapshot.paramMap.get('id');
-    if (id) {
-      this.loadCourse(id);
-    }
+    this.route.params.subscribe(params => {
+        const id = params['id'];
+        if (id) {
+            this.loadCourse(id);
+        }
+    });
   }
 
   loadCourse(id: string) {
+    this.isLoading = true;
     this.courseService.getCourse(id).subscribe({
       next: (res: any) => {
         this.course = res.course;
@@ -418,9 +427,10 @@ export class CourseDetailComponent implements OnInit {
     this.courseService.toggleLessonProgress(this.course._id, this.selectedLesson._id).subscribe({
       next: (res: any) => {
         if (res.isCompleted) {
+          if (!this.enrollment.completedLessons) this.enrollment.completedLessons = [];
           this.enrollment.completedLessons.push(this.selectedLesson._id);
         } else {
-          this.enrollment.completedLessons = this.enrollment.completedLessons.filter((id: string) => id !== this.selectedLesson._id);
+          this.enrollment.completedLessons = this.enrollment.completedLessons.filter((id: string) => id.toString() !== this.selectedLesson._id.toString());
         }
         this.enrollment.progressPercentage = res.progressPercentage;
       }
@@ -463,7 +473,7 @@ export class CourseDetailComponent implements OnInit {
     if (this.userRating === 0 || !this.course) return;
     this.courseService.rateCourse(this.course._id, this.userRating, this.userReview).subscribe({
       next: (res: any) => {
-        alert('Thank you for your review! Your feedback helps other students find the best content.');
+        alert('Thank you for your review!');
         if (res.enrollment && res.enrollment.course) {
            this.course.ratingsAverage = res.enrollment.course.ratingsAverage;
         }
